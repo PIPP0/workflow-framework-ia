@@ -633,7 +633,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Framework de Innovación Transversal e IA · HUB Inversiones y Shared Components · Mayo 2026</p>
+    <p>Framework de Innovación Transversal e IA · HUB Inversiones y Shared Components · <span id="footerDate"></span></p>
   </div>
 </footer>
 
@@ -929,6 +929,15 @@
     updateProgressBadge();
   }
 
+  function renderFooterDate(){
+    var el = document.getElementById('footerDate');
+    if (!el) return;
+    var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    var d = new Date();
+    el.textContent = MESES[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
   renderAll();
+  renderFooterDate();
 })();
 </script>
